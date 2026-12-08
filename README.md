@@ -1,6 +1,6 @@
-# ACT: Active Cartography for Quantum Dot Charge Tuning
+# Active Cartography for Quantum Dot Charge Tuning (ACT)
 
-Code for the method in *Physics-Informed Active Cartography for Quantum Dot
+Associated repository for the method in *Physics-Informed Active Cartography for Quantum Dot
 Charge Tuning*. ACT chooses each gate-voltage measurement to learn a device's
 capacitance parameters, then uses that belief to pick voltages for the target
 charge state (1,1,1,1).
