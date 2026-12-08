@@ -1,0 +1,72 @@
+{
+ "note": "Reference numbers from the original run (CPU, 2 cores, versions pinned in requirements.txt) for the smoke seeds. Same-machine reruns of seed 2000 reproduced the stored run exactly. On other hardware, XLA/BLAS differences can change low-order bits and I have not measured how far a run's trajectory can then move, so smoke_check.py reports PASS (within 5% relative), CLOSE (within a factor of 2) or FAIL; with 3-5 seeds this is a sanity check on the pipeline, not a statistical reproduction (the full-run tables are that).",
+ "primary_active_n120": {
+  "2000": {
+   "m2": 5.827977121737931,
+   "nrmse": 0.0501602679342567,
+   "success": true
+  },
+  "2001": {
+   "m2": 2.2378001689688896,
+   "nrmse": 0.020978768797951183,
+   "success": true
+  },
+  "2002": {
+   "m2": 3.124520599217119,
+   "nrmse": 0.01582740090996968,
+   "success": true
+  },
+  "2003": {
+   "m2": 6.883403030101575,
+   "nrmse": 0.009706829070700399,
+   "success": false
+  },
+  "2004": {
+   "m2": 8.699247085419788,
+   "nrmse": 0.04382882818670998,
+   "success": true
+  }
+ },
+ "mismatch_ecm1.3_n120": {
+  "2000": {
+   "m2": 501.58841951120155,
+   "nrmse": 0.5520665368067328
+  },
+  "2001": {
+   "m2": 394.78008633443784,
+   "nrmse": 0.48891071633018657
+  },
+  "2002": {
+   "m2": 308.16048539735056,
+   "nrmse": 0.6180591087444289
+  }
+ },
+ "claim2_joint_L0.05_n120": {
+  "3000": {
+   "m2": 2.49984395092649,
+   "nrmse": 0.014445296661373641
+  },
+  "3001": {
+   "m2": 2.1951282456586405,
+   "nrmse": 0.023256919586312305
+  },
+  "3002": {
+   "m2": 2.8024590085821606,
+   "nrmse": 0.021565844470098346
+  }
+ },
+ "claim2_dec_L0.05_n120": {
+  "3000": {
+   "nrmse4": 0.3534761433211924,
+   "m2_4": 346.40975295882413
+  },
+  "3001": {
+   "nrmse4": 0.12903208244066855,
+   "m2_4": 84.74608386104457
+  },
+  "3002": {
+   "nrmse4": 0.3509209015480929,
+   "m2_4": 591.9804500481106
+  }
+ }
+}

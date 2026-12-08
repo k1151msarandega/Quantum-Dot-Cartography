@@ -1,0 +1,47 @@
+{
+ "title": "Claim 2: does modelling the inter-DQD coupling matter? (spec accepted 2026-11-02, amended; written before any Claim 2 comparison was run)",
+ "arms": {
+  "joint": "frozen filter samp_utB, N=40, 7 rejuvenation checkpoints, active acquisition (BALD+FIM, 20 candidates)",
+  "decoupled": "two independent single-DQD filters A=(E_c1,alpha1), B=(E_c2,alpha2); same unscented/EKF layer, shrink geometry, noise model, N=40 each, same acquisition and candidate generation, same rejuvenation schedule with the exact likelihood; other DQD parameters pinned at the prior mean, C_cross pinned at 0; each filter sees only its own two dots; implemented on the 4-dot machinery with pinned parameters (exact because the gate matrix is diagonal, so a C_cross=0 device is two independent 2-dot devices)"
+ },
+ "modes": {
+  "primary": "parallel: both filters choose their own two gate voltages every step; one 4-D reading per step",
+  "sensitivity": "bg: steps alternate between A and B choosing; the other DQD's gates held at 12.5"
+ },
+ "scoring": "same truths; plug-in at the point estimate (decoupled: theta_hat=(E_c1 from A, E_c2 from B, alpha1, alpha2, C_cross=0)) and Bayes decision under the belief (decoupled: product of the two posteriors, 100 independent draws); success and margin on the joint [1,1,1,1] target; reachable truths only",
+ "design": {
+  "levels_C_cross": [
+   0.0,
+   0.05,
+   0.12
+  ],
+  "other_parameters": "drawn from the benchmark prior (prior_scale 2) with the seed's draw",
+  "seeds_final": "3000-3059 (same truths at every level, device infeasible at a level -> seed dropped at that level)",
+  "seeds_rehearsal": "100-129 (not used for claims)",
+  "n_readings": [
+   5,
+   20,
+   40,
+   120
+  ],
+  "wall_clock": "reported for both arms on the same machine"
+ },
+ "predictions_that_can_fail": {
+  "P1": "at C_cross=0 the arms are equivalent: paired success-difference 95% CI within +-0.10 and median log2 margin ratio (decoupled/joint) 95% CI within +-0.5, at n=40 and n=120",
+  "P2": "the joint advantage grows with C_cross: pooled Spearman correlation between level and per-seed log2 margin ratio (decoupled/joint) at n=120 is > 0, one-sided cluster bootstrap over seeds p<0.05"
+ },
+ "statistics": "paired exact McNemar on success; Wilcoxon and cluster-bootstrap CI on the median log2 margin ratio; reported under both decision rules; effects across n and levels are directional unless the pre-registered tests above pass",
+ "files": [
+  "claim2_decoupled.py",
+  "claim2_table.py"
+ ],
+ "if_a_prediction_fails": "report it as failed and say what it means; do not change the definition of the baseline afterwards",
+ "file_sha1": {
+  "claim2_decoupled.py": "d4740f0c100add62cdcb5a28882faaa55558b399",
+  "claim2_table.py": "006a5ab325bea5ba6f175508caf56734433be2ed"
+ },
+ "amendments": [
+  "2026-11-04: the decoupled arm crashed on 3 of 60 level-0 seeds (3004, 3043, 3059) because pinning the other DQD and C_cross left an initial particle the simulator cannot build. Added repair(): unbuildable particles (at initialisation, and on demand whenever the acquisition step finds one, because pin-reset changes can push a particle across the edge of the simulator's buildable set) are replaced by copies of buildable ones (own rng stream, no-op and rng-neutral for seeds without such particles, so the 57 completed seeds are unchanged). The level-0 joint-vs-decoupled comparison (57 seeds) had already been looked at when this fix was made; the fix only affects the crashed seeds. Analysis rule added: a decoupled run that still crashes counts as a failed recommendation, never as a dropped seed.",
+  "2026-11-05, after all Claim 2 results had been seen: the repair-and-retry used in select() is also applied to pf.update(). The fixed-background (dec_bg) arm had crashed on 6, 5 and 2 seeds (levels 0, 0.05, 0.12), counted as failures; the filter that is not measured at a step builds its own environments inside update and met an unbuildable particle. The crashed seeds were rerun with the same repair (all 12 completed; seed 3037 at C_cross 0.12 is an infeasible TRUTH, skipped by the joint arm too). Seeds that did not crash are unchanged, since the retry runs only on an exception. The parallel (primary) arm had 0 crashes after the earlier fix. Tables are reported with the repaired runs as the main row and with the original crashes counted as failures as a worst-case row (claim2_table.py on a directory with the original .skip markers)."
+ ]
+}

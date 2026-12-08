@@ -1,0 +1,66 @@
+{
+ "ablation_replay.py": {
+  "release_sha1": "0124d24d869a404d300fe6a3043cc2bd4c27c2ba",
+  "replaces": [
+   "922d39f3646f460caff23fd68f86f9225e558790"
+  ],
+  "reason": "Later revision than the one in frozen_baselines.json; this is the version recorded in frontier_spec.json."
+ },
+ "claim1_rmse.py": {
+  "release_sha1": "d01057f99735eb9dc230a8e1a99e2095f86fd079",
+  "replaces": [
+   "4f86ea0191ca0fded4e1e740c388ebc12a63a120",
+   "63e1bebff8d531e9bb61add514fa47d45c6fef5d"
+  ],
+  "reason": "Readout-sigma amendment of 2026-11-05. Public release: hard-coded output paths replaced by the QDOT_RESULTS folder."
+ },
+ "endtoend_prior.py": {
+  "release_sha1": "009731ef1e82cba4dee137eb9425bb45ba7dd8af",
+  "replaces": [
+   "28d861a86ee8d23476f2ac2392196c1fd1bf8a43"
+  ],
+  "reason": "Public release: hard-coded output paths replaced by the QDOT_RESULTS folder."
+ },
+ "fim.py": {
+  "release_sha1": "2f07bedcf4bfb0176147282bb91598d01ef657b2",
+  "replaces": [
+   "b519c0d387ae9bcfc090c3a62cda6f08c96f8228"
+  ],
+  "reason": "2026-11-13: repository copy differs from the stripped copy hashed at freeze time (see record_repo_variants.py)."
+ },
+ "local_candidates.py": {
+  "release_sha1": "8ba82d652d328bd066db5bbeea2e63ece7236cbc",
+  "replaces": [
+   "70fcf1b89ee2f8d70ed40334c6d68a448b02b4f4"
+  ],
+  "reason": "2026-11-13: repository copy differs from the stripped copy hashed at freeze time (see record_repo_variants.py)."
+ },
+ "noise_model.py": {
+  "release_sha1": "f7c5fadbe9f007d3958c47b232ec8c332c1fd6c5",
+  "replaces": [
+   "cfc3522573c137413be9d16e13df6093c571cafe"
+  ],
+  "reason": "2026-11-13: repository copy differs from the stripped copy hashed at freeze time (see record_repo_variants.py)."
+ },
+ "qarray_env.py": {
+  "release_sha1": "9c51d6ab9fde0593133cbb70a4ddc412aa30dcb0",
+  "replaces": [
+   "d6bf8eebb4ed70746c3c5860c5b108864d777ab3"
+  ],
+  "reason": "2026-11-13: repository copy differs from the stripped copy hashed at freeze time (see record_repo_variants.py)."
+ },
+ "rejuvenation.py": {
+  "release_sha1": "fb45d5dc5c5ab21becd4069bf4e0373014acf3a1",
+  "replaces": [
+   "69d7aef4a69fb408344f551a195577eccd9a4aed"
+  ],
+  "reason": "Readout-sigma amendment of 2026-11-05."
+ },
+ "run_rejuv.sh": {
+  "release_sha1": "a0c6c5816495d4bbf6f30b7ff358a8a719a2bebb",
+  "replaces": [
+   "37fb54869ef0071e78c435fd077fa4f53266d7dc"
+  ],
+  "reason": "Public release: removed a hard-coded fallback directory."
+ }
+}

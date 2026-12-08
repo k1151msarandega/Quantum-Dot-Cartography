@@ -1,0 +1,10 @@
+{
+ "amended_on": "2026-11-13",
+ "note": "repo copies of files hashed in frozen_config.json from stripped working copies; see record_repo_variants.py",
+ "sha1_lf": {
+  "qarray_env.py": "9c51d6ab9fde0593133cbb70a4ddc412aa30dcb0",
+  "noise_model.py": "f7c5fadbe9f007d3958c47b232ec8c332c1fd6c5",
+  "local_candidates.py": "8ba82d652d328bd066db5bbeea2e63ece7236cbc",
+  "fim.py": "2f07bedcf4bfb0176147282bb91598d01ef657b2"
+ }
+}

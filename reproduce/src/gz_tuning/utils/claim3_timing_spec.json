@@ -1,0 +1,24 @@
+{
+ "version": "claim3-timing-1",
+ "written_on": "2026-11-12",
+ "status": "new claim (the old 'flat per-step cost' wording does not hold for the frozen configuration: rejuvenation re-evaluates the exact likelihood over all readings)",
+ "design": "frozen primary configuration, active arm, 120 measurements, 7 rejuvenation checkpoints with 24 MH sweeps each; N = 40 and N = 80 particles; warm-up seed 2010 (JIT compilation, dropped) and 10 timed seeds 2011-2020 per N; one process at a time on an otherwise idle 2-core machine, single-threaded XLA/BLAS (the reproduce.sh settings); wall-clock of acquisition, filter update, resample, rejuvenation; diagnostics (snapshot, task evaluation) not timed. Timing only: no accuracy claim is made from these runs.",
+ "predictions_that_can_fail": {
+  "T1": "the per-step cost between checkpoints (acquisition + update + resample, non-checkpoint steps) is flat in t: log-log slope of the per-step median on t, and its 95% cluster-bootstrap CI over seeds, within +-0.3, at both N",
+  "T2": "the rejuvenation cost at checkpoint t=120 is at least 3x that at t=10 (median over seeds), at both N (the move cost grows with the number of readings)",
+  "T3": "the paired per-run cost ratio N=80 / N=40 lies in [1.6, 2.6]"
+ },
+ "reporting": "per-step curves by component, checkpoint costs, amortised cost per run and the rejuvenation share are reported whatever they show; no GP comparison is made (a GP is not measured here)",
+ "hardware_note": "timings are for this sandbox hardware; absolute seconds are not portable, the shapes and ratios are the claim",
+ "file_sha1": {
+  "claim1_timing.py": "52e13756a89c1661ebd3c0400a374f8c86a279b4",
+  "claim3_timing_table.py": "19a94e62f7accf24bef178ef8c9f61465977cfb0",
+  "claim1_rmse.py": "4f86ea0191ca0fded4e1e740c388ebc12a63a120",
+  "rejuvenation.py": "fb45d5dc5c5ab21becd4069bf4e0373014acf3a1",
+  "particle_filter.py": "847bc54b20cb472ffc3ca9316a514ff19e1e232a",
+  "kalman.py": "6eab9735f7df6c5a3ed86b86afab1579d4f4594a",
+  "sigma_points.py": "0e7cf7ae9c15d922f72d59d82315a939a409b611",
+  "candidate_search.py": "b47938b52fde9afaa1d389438c348f287c2f6897",
+  "batched_fim.py": "0ba64b6968c9e035d744e8ff0542fe48f893423d"
+ }
+}
