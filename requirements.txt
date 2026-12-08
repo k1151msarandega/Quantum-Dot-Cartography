@@ -1,0 +1,7 @@
+numpy==2.2.4
+scipy==1.18.1
+jax==0.11.2
+jaxlib==0.11.2
+jaxopt==0.8.5
+qarray==1.6.0
+qarray_rust_core==1.3.1
