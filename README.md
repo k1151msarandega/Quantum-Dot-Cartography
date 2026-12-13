@@ -1,6 +1,6 @@
-# Active Cartography for Quantum Dot Charge Tuning (ACT)
+# ACT: Active Cartography for Quantum Dot Charge Tuning
 
-Associated repository for the method in *Physics-Informed Active Cartography for Quantum Dot
+Code for the method in *Physics-Informed Active Cartography for Quantum Dot
 Charge Tuning*. ACT chooses each gate-voltage measurement to learn a device's
 capacitance parameters, then uses that belief to pick voltages for the target
 charge state (1,1,1,1).
@@ -49,6 +49,10 @@ them. Run experiments through `reproduce.sh`.
 
 `act/` is a cleaned-up copy of the same method for experimenting with. Use
 `reproduce/` for anything you compare with the paper.
+
+## Exploratory analyses
+
+`exploratory/` holds later, **not pre-registered** analyses (cold-start prior widening, unmodelled offset charge). See `exploratory/README.md`; they do not touch the paper's pre-registered pipeline.
 
 ## Layout
 

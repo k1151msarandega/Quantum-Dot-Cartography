@@ -1,0 +1,25 @@
+paired seeds 200; reachable at q0=0 (box [0,25]): 167
+  q0 half-width 0.1: attainable under shifted box: 165/200; reachable AND attainable: 163
+  q0 half-width 0.25: attainable under shifted box: 164/200; reachable AND attainable: 160
+  q0 half-width 0.5: attainable under shifted box: 155/200; reachable AND attainable: 151
+
+A. reachable at q0=0 (primary exploratory analysis)
+success rate [95% CI]; paired change vs q0=0 on the same devices [95% CI]
+q0 half     N                               n=0                               n=1                               n=2                               n=3                               n=5
+0.1       167  0.35 [0.28,0.43] d=-0.03 [-0.07,+0.01]  0.84 [0.78,0.90] d=-0.06 [-0.11,-0.01]  0.92 [0.87,0.96] d=-0.05 [-0.09,-0.01]  0.92 [0.88,0.96] d=-0.03 [-0.08,+0.01]  0.95 [0.91,0.98] d=-0.04 [-0.07,-0.01]
+0.25      167  0.32 [0.25,0.39] d=-0.07 [-0.13,+0.00]  0.77 [0.71,0.83] d=-0.13 [-0.19,-0.07]  0.84 [0.78,0.89] d=-0.13 [-0.18,-0.08]  0.83 [0.77,0.89] d=-0.12 [-0.18,-0.07]  0.86 [0.80,0.91] d=-0.13 [-0.18,-0.07]
+0.5       167  0.24 [0.17,0.31] d=-0.14 [-0.22,-0.07]  0.62 [0.54,0.69] d=-0.28 [-0.35,-0.20]  0.70 [0.63,0.77] d=-0.26 [-0.33,-0.20]  0.71 [0.64,0.77] d=-0.25 [-0.32,-0.17]  0.74 [0.67,0.80] d=-0.25 [-0.31,-0.18]
+0         167  0.38                                 0.90                                 0.96                                 0.95                                 0.98                               
+
+B. attainable under the shifted box (box-fair subset)
+success rate [95% CI]; paired change vs q0=0 on the same devices [95% CI]
+q0 half     N                               n=0                               n=1                               n=2                               n=3                               n=5
+0.1       165  0.36 [0.28,0.43] d=-0.03 [-0.07,+0.01]  0.85 [0.80,0.91] d=-0.05 [-0.10,-0.01]  0.93 [0.89,0.97] d=-0.03 [-0.07,+0.01]  0.95 [0.91,0.98] d=+0.01 [-0.04,+0.05]  0.96 [0.93,0.99] d=-0.01 [-0.04,+0.02]
+0.25      164  0.32 [0.25,0.40] d=-0.07 [-0.13,+0.00]  0.80 [0.74,0.86] d=-0.10 [-0.16,-0.04]  0.87 [0.82,0.92] d=-0.09 [-0.14,-0.03]  0.87 [0.82,0.92] d=-0.06 [-0.12,-0.01]  0.90 [0.85,0.94] d=-0.07 [-0.12,-0.01]
+0.5       155  0.26 [0.19,0.33] d=-0.15 [-0.23,-0.08]  0.68 [0.61,0.75] d=-0.24 [-0.32,-0.16]  0.77 [0.71,0.84] d=-0.19 [-0.26,-0.12]  0.77 [0.71,0.84] d=-0.18 [-0.25,-0.11]  0.81 [0.74,0.86] d=-0.17 [-0.23,-0.10]
+0         167  0.38                                 0.90                                 0.96                                 0.95                                 0.98                               
+
+Box exposure of the effective voltages (all paired seeds, n<=5 readings; reachable seeds for v*):
+  q0 +-0.1: readings with v+o outside [0,25]^4: 0.13 | v*+o outside box at n=5: 0.11 of reachable; success if outside 0.89 (n=18), inside 0.95 (n=149)
+  q0 +-0.25: readings with v+o outside [0,25]^4: 0.31 | v*+o outside box at n=5: 0.19 of reachable; success if outside 0.68 (n=31), inside 0.90 (n=136)
+  q0 +-0.5: readings with v+o outside [0,25]^4: 0.55 | v*+o outside box at n=5: 0.32 of reachable; success if outside 0.69 (n=54), inside 0.76 (n=113)
